@@ -1,0 +1,130 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Fonts ─────────────────────────────────────────────── */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque[opsz,wdth,wght].woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/assets/fonts/PlusJakartaSans[wght].woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* ── Teal / Turquoise palette ── */
+    --background: 0.99 0 0;               /* near-white */
+    --foreground: 0.15 0.01 200;          /* very dark teal-grey */
+
+    --card: 0.98 0 0;
+    --card-foreground: 0.15 0.01 200;
+
+    --popover: 1 0 0;
+    --popover-foreground: 0.15 0.01 200;
+
+    /* Teal primary: #0D9488 */
+    --primary: 0.58 0.14 185;
+    --primary-foreground: 0.99 0 0;
+
+    /* Light teal secondary */
+    --secondary: 0.94 0.03 185;
+    --secondary-foreground: 0.22 0.08 185;
+
+    --muted: 0.96 0.01 185;
+    --muted-foreground: 0.45 0.04 200;
+
+    /* Amber accent */
+    --accent: 0.88 0.14 80;
+    --accent-foreground: 0.18 0.05 50;
+
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    --border: 0.90 0.03 185;
+    --input: 0.92 0.02 185;
+    --ring: 0.58 0.14 185;
+
+    --chart-1: 0.58 0.14 185;
+    --chart-2: 0.72 0.12 140;
+    --chart-3: 0.82 0.14 80;
+    --chart-4: 0.48 0.16 250;
+    --chart-5: 0.65 0.18 30;
+
+    --sidebar: 0.97 0.02 185;
+    --sidebar-foreground: 0.15 0.01 200;
+    --sidebar-primary: 0.58 0.14 185;
+    --sidebar-primary-foreground: 0.99 0 0;
+    --sidebar-accent: 0.94 0.03 185;
+    --sidebar-accent-foreground: 0.22 0.08 185;
+    --sidebar-border: 0.90 0.03 185;
+    --sidebar-ring: 0.58 0.14 185;
+
+    /* Custom extras */
+    --teal-50: oklch(0.97 0.04 185);
+    --teal-100: oklch(0.94 0.07 185);
+    --teal-500: oklch(0.58 0.14 185);
+    --teal-600: oklch(0.52 0.14 185);
+    --teal-700: oklch(0.42 0.12 185);
+    --teal-900: oklch(0.26 0.08 185);
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Plus Jakarta Sans", sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Bricolage Grotesque", sans-serif;
+  }
+}
+
+/* ── Utility helpers ───────────────────────────────────── */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .hero-gradient {
+    background: linear-gradient(
+      135deg,
+      oklch(0.26 0.08 185 / 0.92) 0%,
+      oklch(0.42 0.12 185 / 0.80) 50%,
+      oklch(0.58 0.14 185 / 0.65) 100%
+    );
+  }
+  .section-gradient {
+    background: linear-gradient(180deg, oklch(0.99 0 0) 0%, oklch(0.96 0.03 185) 100%);
+  }
+  .card-hover {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .card-hover:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px oklch(0.58 0.14 185 / 0.18);
+  }
+  .whatsapp-btn {
+    background-color: #25D366;
+    box-shadow: 0 4px 20px rgba(37, 211, 102, 0.45);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .whatsapp-btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 6px 28px rgba(37, 211, 102, 0.55);
+  }
+  .guarantee-badge {
+    background: linear-gradient(135deg, oklch(0.88 0.14 80), oklch(0.80 0.18 60));
+    color: oklch(0.18 0.05 50);
+  }
+}
